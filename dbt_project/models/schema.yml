@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: "{{ env_var('SNOWFLAKE_DB', 'ANALYTICS') }}"
+    schema: bronze
+    tables:
+      - name: social_events
+
+models:
+  - name: stg_social_events
+    description: "Deduplicated social events"
+    tests:
+      - unique:
+          column_name: id
+      - not_null:
+          column_name: id
+      - not_null:
+          column_name: user_id
+      - not_null:
+          column_name: created_at
+  - name: dim_social_users
+    description: "SCD Type 2 style dimension of users"
+    tests:
+      - unique:
+          column_name: user_id
+      - not_null:
+          column_name: user_id
+  - name: fct_social_events_daily
+    description: "Daily rollups for forecasting"
+    tests:
+      - not_null:
+          column_name: ds
+      - relationships:
+          to: ref('dim_social_users')
+          field: user_id

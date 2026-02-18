@@ -1,0 +1,27 @@
+{
+  "name": "social-events-stream",
+  "tasks": [
+    {
+      "task_key": "stream",
+      "spark_python_task": {
+        "python_file": "dbfs:/FileStore/jobs/social_events/job.py",
+        "parameters": []
+      },
+      "new_cluster": {
+        "spark_version": "13.3.x-scala2.12",
+        "node_type_id": "i3.xlarge",
+        "num_workers": 2,
+        "autoscale": {
+          "min_workers": 1,
+          "max_workers": 4
+        },
+        "spark_conf": {
+          "spark.databricks.delta.preview.enabled": "true"
+        }
+      },
+      "timeout_seconds": 0,
+      "max_retries": 3
+    }
+  ],
+  "format": "MULTI_TASK"
+}

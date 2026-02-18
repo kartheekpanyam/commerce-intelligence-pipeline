@@ -1,0 +1,5 @@
+project = "commerce-intel"
+aws_region = "us-east-1"
+image_producer = "123456789012.dkr.ecr.us-east-1.amazonaws.com/social-producer:latest"
+image_stream   = "123456789012.dkr.ecr.us-east-1.amazonaws.com/social-stream:latest"
+sns_slack_webhook = "https://hooks.slack.com/services/XXX/YYY/ZZZ"

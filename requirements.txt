@@ -1,0 +1,11 @@
+pyspark==3.5.1
+prophet==1.1.5
+xgboost==2.0.3
+snowflake-connector-python==3.8.0
+dbt-snowflake==1.8.1
+slack_sdk==3.27.1
+awscli==1.32.74
+python-dotenv==1.0.1
+pytest==8.0.2
+black==24.2.0
+ruff==0.3.0
